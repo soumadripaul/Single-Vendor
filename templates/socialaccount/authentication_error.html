@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Authentication Error - VendorShop{% endblock %}
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full text-center">
+        <!-- Error Icon -->
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-red-100 flex items-center justify-center">
+            <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        </div>
+        
+        <!-- Content Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">Authentication Failed</h1>
+            <p class="text-gray-600 mb-6">Sorry, we couldn't complete your sign-in. This might happen if:</p>
+            
+            <ul class="text-left text-gray-600 space-y-2 mb-6">
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-red-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <span>You cancelled the sign-in process</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-red-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <span>The account is already linked to another user</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-5 h-5 text-red-400 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <span>There was a temporary connection issue</span>
+                </li>
+            </ul>
+            
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="{% url 'account_login' %}" class="flex-1 px-6 py-3 btn-primary text-white rounded-xl font-semibold shadow-lg text-center">
+                    Try Again
+                </a>
+                <a href="{% url 'home' %}" class="flex-1 px-6 py-3 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all text-center">
+                    Go Home
+                </a>
+            </div>
+        </div>
+        
+        <!-- Help Link -->
+        <p class="text-center mt-6 text-gray-500 text-sm">
+            Need help? <a href="mailto:support@vendorshop.com" class="text-sky-600 hover:text-sky-700">Contact Support</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

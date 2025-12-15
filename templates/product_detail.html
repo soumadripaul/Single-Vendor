@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - VendorShop{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center space-x-2 text-sm text-gray-500 mb-6">
+        <a href="/" class="hover:text-primary-600 transition-colors">Home</a>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <a href="/products/" class="hover:text-primary-600 transition-colors">Products</a>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <span class="text-gray-900 font-medium">{{ product.name }}</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="md:flex">
+            <!-- Product Image -->
+            <div class="md:w-1/2 relative">
+                <img class="w-full h-80 md:h-full object-cover" src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/600x600/e2e8f0/64748b?text={{ product.name|urlencode }}{% endif %}" alt="{{ product.name }}">
+                {% if product.category %}
+                <span class="absolute top-4 left-4 px-4 py-2 bg-white/90 backdrop-blur-sm text-gray-700 text-sm font-medium rounded-full shadow-lg">{{ product.category }}</span>
+                {% endif %}
+                {% if product.featured %}
+                <span class="absolute top-4 right-4 px-4 py-2 bg-accent-500 text-white text-sm font-medium rounded-full shadow-lg">Featured</span>
+                {% endif %}
+            </div>
+            
+            <!-- Product Details -->
+            <div class="md:w-1/2 p-8 md:p-10 flex flex-col">
+                <div class="flex-1">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{{ product.name }}</h1>
+                    
+                    <div class="flex items-center gap-4 mb-6">
+                        <p class="text-4xl font-bold gradient-text">${{ product.price }}</p>
+                        {% if product.stock > 0 %}
+                        <span class="inline-flex items-center px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            In Stock ({{ product.stock }})
+                        </span>
+                        {% else %}
+                        <span class="inline-flex items-center px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                            Out of Stock
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="border-t border-gray-100 pt-6 mb-6">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Description</h3>
+                        <p class="text-gray-600 leading-relaxed">{{ product.description }}</p>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-primary-100 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Shipping</p>
+                                <p class="text-sm font-medium text-gray-900">Free</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Secure</p>
+                                <p class="text-sm font-medium text-gray-900">Payment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Add to Cart Button -->
+                <a href="{% url 'add_to_cart' product.id %}" class="w-full inline-flex items-center justify-center px-8 py-4 btn-primary text-white rounded-xl font-semibold text-lg shadow-xl">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
